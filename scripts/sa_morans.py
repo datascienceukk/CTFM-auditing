@@ -13,7 +13,7 @@ import matplotlib.pyplot as plt
 import seaborn as sns
 import argparse
 from src.utils.load_data import preprocess_dfs
-from src.utils.spatial_autocorr import generate_morrans
+from src.utils.spatial_autocorr import generate_morans
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 DATA_DIR = PROJECT_ROOT / 'data'
@@ -21,7 +21,7 @@ VIS_DIR = PROJECT_ROOT / 'visualizations'
 
 # Data Import
 
-def run_morrans(use_pca, n_components):
+def run_morans(use_pca, n_components):
 
     (
         voxel_fm_df,
@@ -102,10 +102,10 @@ def run_morrans(use_pca, n_components):
         'TotalTumorBurden',
     ]
 
-    morrans_df = generate_morrans(merged_df, embeddings, continuous_features, use_pca=use_pca, n_components=n_components)
-    print(morrans_df)
+    morans_df = generate_morans(merged_df, embeddings, continuous_features, use_pca=use_pca, n_components=n_components)
+    print(morans_df)
     vis_df = pd.DataFrame(
-        morrans_df, columns=['embedding', 'feature', 'morans_I', 'p_bh', 'enrichment']
+        morans_df, columns=['embedding', 'feature', 'morans_I', 'p_bh', 'enrichment']
     )
 
     pivot_I = vis_df.pivot(index='embedding', columns='feature', values='morans_I')
@@ -148,7 +148,7 @@ def run_morrans(use_pca, n_components):
     ax.set_xticklabels(ax.get_xticklabels(), rotation=90, fontsize=9)
     ax.set_yticklabels(ax.get_yticklabels(), rotation=0, fontsize=10)
     fig.tight_layout()
-    plt.savefig(VIS_DIR / f'morrans_heatmap_{use_pca}_components{n_components}.png', dpi=300)
+    plt.savefig(VIS_DIR / f'morans_heatmap_{use_pca}_components{n_components}.png', dpi=300)
     plt.show()
 
 
@@ -157,7 +157,7 @@ def main():
     parser.add_argument("--use_pca", required=False, default=False)
     parser.add_argument("--n_components", required=False, type = float, default=0)
     args = parser.parse_args()
-    run_morrans(args.use_pca, args.n_components)
+    run_morans(args.use_pca, args.n_components)
 
 if __name__ == "__main__":
     main()
