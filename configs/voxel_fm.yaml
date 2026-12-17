@@ -1,0 +1,4 @@
+model_type: "voxel_fm"
+model_name: "voxel_fm"
+imaging_paths: "/media/rehbachn/hdd/preprocessed/imaging_paths.csv"
+output_dir: "../data/voxel_fm_outputs"

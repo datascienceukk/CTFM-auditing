@@ -1,0 +1,6 @@
+model_type: "ct_fm"
+model_name: "ct_fm"
+crop_size: [24, 128, 128]
+spacing: [3.0, 1.0, 1.0]
+imaging_paths: "/media/rehbachn/hdd/preprocessed/imaging_paths.csv"
+output_dir: "../data/ctfm_outputs"

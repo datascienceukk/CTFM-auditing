@@ -1,0 +1,6 @@
+model_type: "spectre"
+model_name: "spectre-large"
+crop_size: [128, 128, 64]
+spacing: [1.0, 1.0, 1.0]
+imaging_paths: "/media/rehbachn/hdd/preprocessed/imaging_paths.csv"
+output_dir: "../data/spectre_outputs"

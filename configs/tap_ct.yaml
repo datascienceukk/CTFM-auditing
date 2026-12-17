@@ -1,0 +1,5 @@
+model_type: "tap_ct"
+model_name: "tap-ct-b-3d"
+crop_size: [12, 224, 224]
+imaging_paths: "/media/rehbachn/hdd/preprocessed/imaging_paths.csv"
+output_dir: "../data/tap_ct_outputs"
